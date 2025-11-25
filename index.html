@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Job Recommendation System — Advanced</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-gray-50 text-gray-800 min-h-screen font-sans transition-colors">
+
+    <div class="max-w-6xl mx-auto p-6">
+
+        <!-- Header -->
+        <header class="mb-8 text-center">
+            <div class="mx-auto max-w-5xl rounded-xl overflow-hidden relative h-48 glass shadow-lg">
+                <div class="absolute inset-0 bg-gradient-to-br from-indigo-600 to-purple-600 opacity-90"></div>
+
+                <div class="relative z-10 flex items-center justify-center h-full">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-white">
+                        Empower Rural Youth — Job Recommendation
+                    </h1>
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center gap-4">
+                <h2 class="text-2xl font-semibold gradient-text">Smart & Persistent Matching</h2>
+
+                <button id="themeToggle" class="ml-4 px-3 py-1 rounded-md bg-indigo-100 text-indigo-700 text-sm hover:bg-indigo-200">
+          Toggle Theme
+        </button>
+            </div>
+            <p class="mt-2 text-sm text-gray-500 max-w-2xl mx-auto">
+                Save profiles, switch between users, filter jobs and get recommendations — all offline.
+            </p>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="grid layout-grid grid-cols-[320px_1fr_360px] gap-6">
+
+            <!-- LEFT PANEL -->
+            <aside class="glass p-5 rounded-2xl shadow card-hover">
+                <h3 class="text-lg font-semibold mb-3">User Profile</h3>
+
+                <form id="userForm" class="space-y-3">
+                    <div>
+                        <label class="text-sm text-gray-600">User ID</label>
+                        <input id="userId" type="number" class="input" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-600">Full Name</label>
+                        <input id="userName" type="text" class="input" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-600">Location</label>
+                        <select id="userLocation" class="input">
+              <option value="Rural">Rural</option>
+              <option value="Urban">Urban</option>
+            </select>
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-600">Skills</label>
+                        <div id="skillsList" class="mt-2 space-y-2"></div>
+
+                        <div class="flex gap-2 mt-2">
+                            <button type="button" id="addSkillBtn" class="btn-indigo flex-1">+ Add Skill</button>
+                            <button type="button" id="saveProfileBtn" class="btn-green">Save Profile</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="mt-5 border-t pt-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-sm font-medium text-gray-700">Saved Profiles</h4>
+                        <button id="clearAllBtn" class="text-xs text-red-500 hover:underline">Clear All</button>
+                    </div>
+
+                    <div id="profilesList" class="space-y-2 max-h-44 overflow-auto"></div>
+                </div>
+            </aside>
+
+            <!-- CENTER PANEL -->
+            <section class="glass p-5 rounded-2xl shadow card-hover">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-lg font-semibold">Available Jobs</h3>
+                        <p class="text-sm text-gray-500">Filter and search jobs</p>
+                    </div>
+
+                    <div class="flex gap-2 items-center">
+                        <input id="jobSearch" placeholder="Search jobs or skills..." class="input w-64" />
+
+                        <select id="filterLocation" class="input">
+              <option value="All">All locations</option>
+              <option value="Rural">Rural</option>
+              <option value="Urban">Urban</option>
+            </select>
+
+                        <button id="resetFilters" class="px-3 py-2 rounded-md text-sm bg-gray-100">Reset</button>
+                    </div>
+                </div>
+
+                <div id="jobsList" class="grid gap-4"></div>
+            </section>
+
+            <!-- RIGHT PANEL -->
+            <aside class="glass p-5 rounded-2xl shadow card-hover">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg font-semibold">Recommendations</h3>
+                    <button id="recommendBtn" class="btn-indigo">Get Recommendations</button>
+                </div>
+
+                <div id="recInfo" class="text-sm text-gray-500 mb-3">
+                    Save a profile and click <strong>Get Recommendations</strong>.
+                </div>
+
+                <div id="recommendationsList" class="space-y-3"></div>
+            </aside>
+
+        </main>
+
+        <footer class="mt-8 text-center text-sm text-gray-500">
+            Job Recommendation System • Separated Files • Offline
+        </footer>
+    </div>
+
+    <!-- Toast Wrap -->
+    <div id="toastWrap" class="fixed right-6 bottom-6 space-y-3 z-50"></div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
